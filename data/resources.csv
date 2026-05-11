@@ -1,0 +1,8 @@
+﻿Ressource,Type,Description,AccesAdmin,AccesManager,AccesStandard,AccesStagiaire
+Dossier-IT,Dossier,Dossier partage IT,Lecture-Ecriture,Lecture,Aucun,Aucun
+Dossier-RH,Dossier,Dossier partage RH,Lecture-Ecriture,Lecture-Ecriture,Aucun,Aucun
+Dossier-Finance,Dossier,Dossier partage Finance,Lecture-Ecriture,Lecture-Ecriture,Lecture,Aucun
+Dossier-General,Dossier,Dossier partage general,Lecture-Ecriture,Lecture-Ecriture,Lecture-Ecriture,Lecture
+Boite-IT,Boite Mail,Boite mail equipe IT,Lecture-Ecriture,Lecture,Aucun,Aucun
+Teams-IT,Teams,Canal Teams IT,Lecture-Ecriture,Lecture,Aucun,Aucun
+Teams-General,Teams,Canal Teams general,Lecture-Ecriture,Lecture-Ecriture,Lecture-Ecriture,Lecture

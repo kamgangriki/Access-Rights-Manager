@@ -1,0 +1,46 @@
+[2026-05-11 13:10:06] [INFO] Démarrage — Action : Auditer
+[2026-05-11 13:10:06] [INFO] 6 utilisateur(s) — 7 ressource(s)
+[2026-05-11 13:10:06] [INFO] ?? Audit : Riki Kamgang ? Dossier-IT : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Riki Kamgang ? Dossier-RH : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Riki Kamgang ? Dossier-Finance : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Riki Kamgang ? Dossier-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Riki Kamgang ? Boite-IT : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Riki Kamgang ? Teams-IT : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Riki Kamgang ? Teams-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Alice Martin ? Dossier-IT : Lecture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Alice Martin ? Dossier-RH : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Alice Martin ? Dossier-Finance : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Alice Martin ? Dossier-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Alice Martin ? Boite-IT : Lecture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Alice Martin ? Teams-IT : Lecture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Alice Martin ? Teams-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Bob Dupont ? Dossier-IT : Aucun
+[2026-05-11 13:10:06] [INFO] ?? Audit : Bob Dupont ? Dossier-RH : Aucun
+[2026-05-11 13:10:06] [INFO] ?? Audit : Bob Dupont ? Dossier-Finance : Lecture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Bob Dupont ? Dossier-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Bob Dupont ? Boite-IT : Aucun
+[2026-05-11 13:10:06] [INFO] ?? Audit : Bob Dupont ? Teams-IT : Aucun
+[2026-05-11 13:10:06] [INFO] ?? Audit : Bob Dupont ? Teams-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Clara Bernard ? Dossier-IT : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Clara Bernard ? Dossier-RH : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Clara Bernard ? Dossier-Finance : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Clara Bernard ? Dossier-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Clara Bernard ? Boite-IT : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Clara Bernard ? Teams-IT : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : Clara Bernard ? Teams-General : Lecture-Ecriture
+[2026-05-11 13:10:06] [INFO] ?? Audit : David Petit ? Dossier-IT : Aucun
+[2026-05-11 13:10:06] [INFO] ?? Audit : David Petit ? Dossier-RH : Aucun
+[2026-05-11 13:10:06] [INFO] ?? Audit : David Petit ? Dossier-Finance : Aucun
+[2026-05-11 13:10:06] [INFO] ?? Audit : David Petit ? Dossier-General : Lecture
+[2026-05-11 13:10:06] [INFO] ?? Audit : David Petit ? Boite-IT : Aucun
+[2026-05-11 13:10:07] [INFO] ?? Audit : David Petit ? Teams-IT : Aucun
+[2026-05-11 13:10:07] [INFO] ?? Audit : David Petit ? Teams-General : Lecture
+[2026-05-11 13:10:07] [INFO] ?? Audit : Emma Leroy ? Dossier-IT : Lecture
+[2026-05-11 13:10:07] [INFO] ?? Audit : Emma Leroy ? Dossier-RH : Lecture-Ecriture
+[2026-05-11 13:10:07] [INFO] ?? Audit : Emma Leroy ? Dossier-Finance : Lecture-Ecriture
+[2026-05-11 13:10:07] [INFO] ?? Audit : Emma Leroy ? Dossier-General : Lecture-Ecriture
+[2026-05-11 13:10:07] [INFO] ?? Audit : Emma Leroy ? Boite-IT : Lecture
+[2026-05-11 13:10:07] [INFO] ?? Audit : Emma Leroy ? Teams-IT : Lecture
+[2026-05-11 13:10:07] [INFO] ?? Audit : Emma Leroy ? Teams-General : Lecture-Ecriture
+[2026-05-11 13:10:07] [SUCCESS] Traitement terminé — 6 utilisateur(s) analysé(s)
+[2026-05-11 13:10:07] [SUCCESS] Rapport HTML généré : ..\reports\access-rights-report.html

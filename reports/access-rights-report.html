@@ -1,0 +1,436 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Rights Manager</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Segoe UI, sans-serif; background: #f0f2f5; }
+        .header { background: linear-gradient(135deg, #1a237e, #0d47a1); color: white; padding: 25px 40px; }
+        .header h1 { font-size: 26px; margin-bottom: 8px; }
+        .header p { opacity: 0.8; font-size: 13px; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .stats { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .stat { background: white; border-radius: 10px; padding: 20px 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); flex: 1; min-width: 140px; border-top: 4px solid #0d47a1; }
+        .stat h2 { font-size: 32px; color: #0d47a1; margin-bottom: 5px; }
+        .stat p { font-size: 13px; color: #666; }
+        .stat.green { border-top-color: #388e3c; } .stat.green h2 { color: #388e3c; }
+        .stat.red { border-top-color: #d32f2f; } .stat.red h2 { color: #d32f2f; }
+        .stat.orange { border-top-color: #f57c00; } .stat.orange h2 { color: #f57c00; }
+        .section { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 25px; overflow-x: auto; }
+        .section h2 { font-size: 16px; color: #0d47a1; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #e3f2fd; text-transform: uppercase; }
+        .user-card { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .user-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+        .user-header h3 { font-size: 18px; color: #1a237e; margin-bottom: 5px; }
+        .user-header p { font-size: 13px; color: #666; }
+        .user-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #0d47a1; color: white; padding: 10px 14px; text-align: left; font-size: 13px; }
+        td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+        tr:hover { background: #f5f8ff; }
+        .full-access { background: #f1f8e9; }
+        .read-access { background: #e3f2fd; }
+        .no-access { background: #fafafa; color: #999; }
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; color: white; display: inline-block; }
+        .badge.green { background: #388e3c; }
+        .badge.blue { background: #1565c0; }
+        .badge.red { background: #d32f2f; }
+        .badge.orange { background: #f57c00; }
+        .badge.gray { background: #757575; }
+        .badge.purple { background: #7b1fa2; }
+        .badge.teal { background: #00796b; }
+        .footer { text-align: center; color: #999; font-size: 12px; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔑 Access Rights Manager</h1>
+        <p>Action : <span class='badge blue'>🔍 Audit</span> &nbsp;|&nbsp; Généré le 11/05/2026 à 13:10 &nbsp;|&nbsp; Administrateur : Riki Kamgang</p>
+    </div>
+    <div class="container">
+        <div class="stats">
+            <div class="stat"><h2>6</h2><p>Utilisateurs</p></div>
+            <div class="stat"><h2>7</h2><p>Ressources</p></div>
+            <div class="stat green"><h2>33</h2><p>Accès accordés</p></div>
+            <div class="stat red"><h2>9</h2><p>Accès refusés</p></div>
+            <div class="stat orange"><h2>2</h2><p>Administrateurs</p></div>
+            <div class="stat"><h2>2</h2><p>Managers</p></div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Matrice des droits par rôle</h2>
+            <table>
+                <tr>
+                    <th>Ressource</th>
+                    <th>Type</th>
+                    <th>🔑 Admin</th>
+                    <th>👔 Manager</th>
+                    <th>👤 Standard</th>
+                    <th>🎓 Stagiaire</th>
+                </tr>
+                <tr>
+        <td><strong>Dossier-IT</strong></td>
+        <td><span class='badge purple'>📁 Dossier</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge blue'>👁️ Lecture</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+    </tr><tr>
+        <td><strong>Dossier-RH</strong></td>
+        <td><span class='badge purple'>📁 Dossier</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+    </tr><tr>
+        <td><strong>Dossier-Finance</strong></td>
+        <td><span class='badge purple'>📁 Dossier</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge blue'>👁️ Lecture</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+    </tr><tr>
+        <td><strong>Dossier-General</strong></td>
+        <td><span class='badge purple'>📁 Dossier</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge blue'>👁️ Lecture</span></td>
+    </tr><tr>
+        <td><strong>Boite-IT</strong></td>
+        <td><span class='badge blue'>📧 Boîte Mail</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge blue'>👁️ Lecture</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+    </tr><tr>
+        <td><strong>Teams-IT</strong></td>
+        <td><span class='badge teal'>💬 Teams</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge blue'>👁️ Lecture</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+        <td><span class='badge gray'>🚫 Aucun</span></td>
+    </tr><tr>
+        <td><strong>Teams-General</strong></td>
+        <td><span class='badge teal'>💬 Teams</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        <td><span class='badge blue'>👁️ Lecture</span></td>
+    </tr>
+            </table>
+        </div>
+
+        <h2 style="margin-bottom:15px; color:#0d47a1;">👤 Droits par utilisateur</h2>
+        <div class='user-card'>
+        <div class='user-header'>
+            <div>
+                <h3>👤 Riki Kamgang</h3>
+                <p>riki.kamgang@entreprise.fr — IT</p>
+            </div>
+            <div class='user-meta'>
+                <span class='badge red'>🔑 Admin</span>
+                <span class='badge green'>✅ 7 accès</span>
+                <span class='badge gray'>🚫 0 refus</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Ressource</th><th>Type</th><th>Description</th><th>Droits</th></tr>
+            <tr class='full-access'>
+            <td><strong>Dossier-IT</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage IT</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-RH</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage RH</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-Finance</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage Finance</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-General</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Boite-IT</strong></td>
+            <td><span class='badge blue'>📧 Boîte Mail</span></td>
+            <td>Boite mail equipe IT</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Teams-IT</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams IT</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Teams-General</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr>
+        </table>
+    </div><div class='user-card'>
+        <div class='user-header'>
+            <div>
+                <h3>👤 Alice Martin</h3>
+                <p>alice.martin@entreprise.fr — RH</p>
+            </div>
+            <div class='user-meta'>
+                <span class='badge orange'>👔 Manager</span>
+                <span class='badge green'>✅ 7 accès</span>
+                <span class='badge gray'>🚫 0 refus</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Ressource</th><th>Type</th><th>Description</th><th>Droits</th></tr>
+            <tr class='read-access'>
+            <td><strong>Dossier-IT</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage IT</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-RH</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage RH</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-Finance</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage Finance</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-General</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='read-access'>
+            <td><strong>Boite-IT</strong></td>
+            <td><span class='badge blue'>📧 Boîte Mail</span></td>
+            <td>Boite mail equipe IT</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='read-access'>
+            <td><strong>Teams-IT</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams IT</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Teams-General</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr>
+        </table>
+    </div><div class='user-card'>
+        <div class='user-header'>
+            <div>
+                <h3>👤 Bob Dupont</h3>
+                <p>bob.dupont@entreprise.fr — Finance</p>
+            </div>
+            <div class='user-meta'>
+                <span class='badge blue'>👤 Standard</span>
+                <span class='badge green'>✅ 3 accès</span>
+                <span class='badge gray'>🚫 4 refus</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Ressource</th><th>Type</th><th>Description</th><th>Droits</th></tr>
+            <tr class='no-access'>
+            <td><strong>Dossier-IT</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage IT</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='no-access'>
+            <td><strong>Dossier-RH</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage RH</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='read-access'>
+            <td><strong>Dossier-Finance</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage Finance</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-General</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='no-access'>
+            <td><strong>Boite-IT</strong></td>
+            <td><span class='badge blue'>📧 Boîte Mail</span></td>
+            <td>Boite mail equipe IT</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='no-access'>
+            <td><strong>Teams-IT</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams IT</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Teams-General</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr>
+        </table>
+    </div><div class='user-card'>
+        <div class='user-header'>
+            <div>
+                <h3>👤 Clara Bernard</h3>
+                <p>clara.bernard@entreprise.fr — IT</p>
+            </div>
+            <div class='user-meta'>
+                <span class='badge red'>🔑 Admin</span>
+                <span class='badge green'>✅ 7 accès</span>
+                <span class='badge gray'>🚫 0 refus</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Ressource</th><th>Type</th><th>Description</th><th>Droits</th></tr>
+            <tr class='full-access'>
+            <td><strong>Dossier-IT</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage IT</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-RH</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage RH</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-Finance</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage Finance</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-General</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Boite-IT</strong></td>
+            <td><span class='badge blue'>📧 Boîte Mail</span></td>
+            <td>Boite mail equipe IT</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Teams-IT</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams IT</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Teams-General</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr>
+        </table>
+    </div><div class='user-card'>
+        <div class='user-header'>
+            <div>
+                <h3>👤 David Petit</h3>
+                <p>david.petit@entreprise.fr — Marketing</p>
+            </div>
+            <div class='user-meta'>
+                <span class='badge gray'>🎓 Stagiaire</span>
+                <span class='badge green'>✅ 2 accès</span>
+                <span class='badge gray'>🚫 5 refus</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Ressource</th><th>Type</th><th>Description</th><th>Droits</th></tr>
+            <tr class='no-access'>
+            <td><strong>Dossier-IT</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage IT</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='no-access'>
+            <td><strong>Dossier-RH</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage RH</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='no-access'>
+            <td><strong>Dossier-Finance</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage Finance</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='read-access'>
+            <td><strong>Dossier-General</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage general</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='no-access'>
+            <td><strong>Boite-IT</strong></td>
+            <td><span class='badge blue'>📧 Boîte Mail</span></td>
+            <td>Boite mail equipe IT</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='no-access'>
+            <td><strong>Teams-IT</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams IT</td>
+            <td><span class='badge gray'>🚫 Aucun</span></td>
+        </tr><tr class='read-access'>
+            <td><strong>Teams-General</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams general</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr>
+        </table>
+    </div><div class='user-card'>
+        <div class='user-header'>
+            <div>
+                <h3>👤 Emma Leroy</h3>
+                <p>emma.leroy@entreprise.fr — Finance</p>
+            </div>
+            <div class='user-meta'>
+                <span class='badge orange'>👔 Manager</span>
+                <span class='badge green'>✅ 7 accès</span>
+                <span class='badge gray'>🚫 0 refus</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Ressource</th><th>Type</th><th>Description</th><th>Droits</th></tr>
+            <tr class='read-access'>
+            <td><strong>Dossier-IT</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage IT</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-RH</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage RH</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-Finance</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage Finance</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Dossier-General</strong></td>
+            <td><span class='badge purple'>📁 Dossier</span></td>
+            <td>Dossier partage general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr><tr class='read-access'>
+            <td><strong>Boite-IT</strong></td>
+            <td><span class='badge blue'>📧 Boîte Mail</span></td>
+            <td>Boite mail equipe IT</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='read-access'>
+            <td><strong>Teams-IT</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams IT</td>
+            <td><span class='badge blue'>👁️ Lecture</span></td>
+        </tr><tr class='full-access'>
+            <td><strong>Teams-General</strong></td>
+            <td><span class='badge teal'>💬 Teams</span></td>
+            <td>Canal Teams general</td>
+            <td><span class='badge green'>✏️ Lecture-Écriture</span></td>
+        </tr>
+        </table>
+    </div>
+
+        <p class="footer">Access-Rights-Manager — Riki Kamgang | github.com/kamgangriki | linkedin.com/in/rikikamgang</p>
+    </div>
+</body>
+</html>
